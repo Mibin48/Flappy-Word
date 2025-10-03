@@ -9,6 +9,13 @@ public class PipeSpawnScript : MonoBehaviour
     public float minY = -2f;
     public float maxY = 2f;
 
+    public LogicScript logic;
+
+    void Start()
+    {
+        logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
+    }
+
     void Update()
     {
         timer += Time.deltaTime;
@@ -21,9 +28,18 @@ public class PipeSpawnScript : MonoBehaviour
     }
 
     private void SpawnPipe()
+{
+    Vector3 spawnPos = transform.position;
+    spawnPos.y = Random.Range(minY, maxY);
+
+    GameObject newPipe = Instantiate(pipe, spawnPos, transform.rotation);
+
+    // Enable vertical motion if score > 10
+    PipeMovement movement = newPipe.GetComponent<PipeMovement>();
+    if (logic != null && logic.playerScore > 8 && movement != null)
     {
-        Vector3 spawnPos = transform.position;
-        spawnPos.y = Random.Range(minY, maxY);  // ✅ only 2 arguments
-        Instantiate(pipe, spawnPos, transform.rotation);
+        movement.moveVertically = true;
     }
+}
+
 }

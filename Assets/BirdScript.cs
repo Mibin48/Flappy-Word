@@ -20,11 +20,17 @@ public class BirdScript : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space) && birdisAlive)
-        {
+        {   
             // reset velocity before jump for consistent height
             rb.linearVelocity = Vector2.zero;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            GetComponent<BirdJumpEffect>().TriggerPulse();
             jump.Play();
+        }
+        if (transform.position.y > 6f || transform.position.y < -6f)
+        {
+            logic.Gameover();
+            birdisAlive = false;
         }
     }
     private void OnCollisionEnter2D(Collision2D collision)
